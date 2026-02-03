@@ -21,3 +21,6 @@ services:
       - .env
     container_name: wordpress
     restart: always
+
+networks:
+  
