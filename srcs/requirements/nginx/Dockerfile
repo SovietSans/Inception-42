@@ -1,6 +1,6 @@
 FROM debian:bookworm
 
-RUN apt-get updqte -y && apt upgrade -y
+RUN apt-get update -y && apt upgrade -y
 RUN apt-get install nginx -y
 RUN apt-get install curl -y
 

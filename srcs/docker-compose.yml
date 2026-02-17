@@ -1,4 +1,4 @@
-version: 3
+version: '3'
 
 services:
   nginx:
@@ -22,5 +22,20 @@ services:
     container_name: wordpress
     restart: always
 
+volumes:
+  wordpress:
+    driver: local
+    driver_opts:
+      ype: 'none'
+      o: 'bind'
+      evice: '/Users/login/data/wordpress'
+  mariadb:
+    driver: local
+    driver_opts:
+      type: 'none' 
+      o: 'bind'
+      device: '/Users/login/data/mariadb'	
+
 networks:
-  
+  inception:
+    driver: bridge
