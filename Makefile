@@ -16,6 +16,9 @@ start:
 stop:
 	${DOCKER_COMPOSE} -f ${DOCKER_COMPOSE_PATH} stop
 
+down:
+	${DOCKER_COMPOSE} -f ${DOCKER_COMPOSE_PATH} down
+
 clean:
 	${DOCKER_COMPOSE} -f ${DOCKER_COMPOSE_PATH} down -v
 
@@ -25,3 +28,4 @@ status:
 fclean:
 	${DOCKER} system prune -af
 
+.PHONY: all clean fclean re up down status start stop
