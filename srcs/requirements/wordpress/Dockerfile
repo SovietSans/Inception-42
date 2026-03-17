@@ -13,7 +13,9 @@ RUN wget https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.ph
 RUN chmod +x wp-cli.phar
 RUN mv wp-cli.phar /usr/local/bin/wp
 
-COPY ./conf/auto-config.sh ~/
-RUN chmod 777 ~/auto-config.sh && sh ~/auto-config.sh
+COPY ./conf/auto-config.sh /
+RUN chmod 777 /auto-config.sh
+
+CMD [ "/auto-config.sh" ]
 
 EXPOSE 9000

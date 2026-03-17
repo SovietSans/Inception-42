@@ -28,13 +28,13 @@ volumes:
     driver_opts:
       ype: 'none'
       o: 'bind'
-      evice: '/Users/login/data/wordpress'
+      evice: '/home/ttremel/data/wordpress'
   mariadb:
     driver: local
     driver_opts:
       type: 'none' 
       o: 'bind'
-      device: '/Users/login/data/mariadb'	
+      device: '/home/ttremel/data/mariadb'	
 
 networks:
   inception:
