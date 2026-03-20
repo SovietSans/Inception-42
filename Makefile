@@ -2,11 +2,12 @@ NAME 				= inception
 DOCKER				= docker
 DOCKER_COMPOSE 		= ${DOCKER}-compose
 DOCKER_COMPOSE_PATH = ./srcs/docker-compose.yml
+ENV_FILE			= ./srcs/.env
 
 all: up
 
 up:
-	${DOCKER_COMPOSE} -f ${DOCKER_COMPOSE_PATH} up -d
+	${DOCKER_COMPOSE} -f ${DOCKER_COMPOSE_PATH} --env-file ${ENV_FILE} up -d
 
 re: fclean all
 

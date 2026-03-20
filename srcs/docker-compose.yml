@@ -3,23 +3,40 @@ version: '3'
 services:
   nginx:
     build: requirements/nginx
+    depends_on:
+      - wordpress
     env_file:
       - .env
     container_name: nginx
     ports:
       - "443:443"
+    networks:
+      - inception
     restart: always
   mariadb:
     build: requirements/mariadb
     env_file:
       - .env
     container_name: mariadb
+    networks:
+      - inception
     restart: always
   wordpress:
-    build: requirements/wordpress
+    build:
+      context: requirements/wordpress
+      args:
+        - SQL_DATABASE=${SQL_DATABASE}
+        - SQL_USER=${SQL_USER}
+        - SQL_ROOT_PASSWORD=${SQL_ROOT_PASSWORD}
+        - WP_EMAIL=${WP_EMAIL}
+        - SQL_PASSWORD=${SQL_PASSWORD}
+    depends_on:
+      - mariadb
     env_file:
       - .env
     container_name: wordpress
+    networks:
+      - inception
     restart: always
 
 volumes:
