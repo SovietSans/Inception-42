@@ -23,10 +23,13 @@ down:
 clean:
 	${DOCKER_COMPOSE} -f ${DOCKER_COMPOSE_PATH} down -v
 
+logs:
+	${DOCKER_COMPOSE} -f ${DOCKER_COMPOSE_PATH} logs
+
 status:
 	${DOCKER} ps
 
 fclean:
-	${DOCKER} system prune -af
+	@${DOCKER_COMPOSE} -f ${DOCKER_COMPOSE_PATH} down --rmi all -v
 
 .PHONY: all clean fclean re up down status start stop

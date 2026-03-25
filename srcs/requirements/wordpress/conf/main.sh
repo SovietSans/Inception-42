@@ -1,3 +1,5 @@
+#!/bin/sh
+
 sleep 10
 
 set -e
@@ -17,4 +19,5 @@ wp core install --allow-root --url=${DOMAIN_NAME} \
 wp user create "${SQL_USER}" "${WP_EMAIL}" --user_pass="${SQL_PASSWORD}" --role=author
 cd /var/www/wordpress
 
-exec php-fpm8.2 -F
+exec php-fpm7 -F
+
