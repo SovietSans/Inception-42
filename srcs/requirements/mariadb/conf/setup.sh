@@ -1,16 +1,21 @@
 #!/bin/sh
 
-service mariadb start;
+mkdir -p /var/run/mysqld
+chown mysql:mysql /var/run/mysqld
 
-echo "CREATE DATABASE IF NOT EXISTS \`${SQL_DATABASE}\`;" >> db1.sql
-echo "CREATE USER IF NOT EXISTS \`${SQL_USER}\`@'localhost' IDENTIFIED BY '${SQL_PASSWORD}';" >> db1.sql
-echo "GRANT ALL PRIVILEGES ON \`${SQL_DATABASE}\`.* TO \`${SQL_USER}\`@'%' IDENTIFIED BY '${SQL_PASSWORD}';" >> db1.sql
-echo "ALTER USER 'root'@'localhost' IDENTIFIED BY '${SQL_ROOT_PASSWORD}';" >> db1.sql
-echo "FLUSH PRIVILEGES;" >> db1.sql
-echo "exit" >> db1.sql
+until mariadb -u root -e "SELECT 1" > /dev/null 2>&1; do
+  sleep 1
+done
 
-mariadb < db1.sql
+mariadbd &
+MARIADB_PID=$!
 
-kill $(cat /var/run/mysqld/mysqld.pid)
+mariadb -v -u root << EOF
+CREATE DATABASE IF NOT EXISTS $SQL_DATABASE;
+CREATE USER IF NOT EXISTS '$SQL_USER'@'%' IDENTIFIED BY '$SQL_PASSWORD';
+GRANT ALL PRIVILEGES ON $SQL_DATABASE.* TO '$SQL_USER'@'%' IDENTIFIED BY '$SQL_PASSWORD';
+GRANT ALL PRIVILEGES ON $SQL_DATABASE.* TO 'root'@'%' IDENTIFIED BY '$SQL_ROOT_PASSWORD';
+SET PASSWORD FOR 'root'@'localhost' = PASSWORD('$SQL_ROOT_PASSWORD');
+EOF
 
-mariadb
+wait $MARIADB_PID

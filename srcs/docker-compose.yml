@@ -41,9 +41,9 @@ volumes:
   wordpress:
     driver: local
     driver_opts:
-      ype: 'none'
+      type: 'none'
       o: 'bind'
-      evice: '/home/ttremel/data/wordpress'
+      device: '/home/ttremel/data/wordpress'
   mariadb:
     driver: local
     driver_opts:
