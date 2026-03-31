@@ -1,14 +1,16 @@
-#!/bin/sh
+#!/bin/bash
 
 mkdir -p /var/run/mysqld
 chown mysql:mysql /var/run/mysqld
 
-until mariadb -u root -e "SELECT 1" > /dev/null 2>&1; do
-  sleep 1
-done
-
 mariadbd &
 MARIADB_PID=$!
+
+sec=0
+until mariadb -u root -e "SELECT 1" > /dev/null 2>&1; do
+  echo "INFO: waiting mariadb service... : $((sec++)).0s"
+  sleep 1
+done
 
 mariadb -v -u root << EOF
 CREATE DATABASE IF NOT EXISTS $SQL_DATABASE;

@@ -3,7 +3,7 @@ FROM debian:bookworm
 RUN apt-get update -y && apt upgrade -y
 RUN apt-get install wget -y
 RUN apt-get install curl -y
-RUN apt-get install -y php7.3 \
+RUN apt-get install -y php8.2 \
                        php-fpm \
                        php-mysql \
                        mariadb-client
@@ -20,8 +20,6 @@ RUN mv wp-cli.phar /usr/local/bin/wp
 
 COPY ./conf/main.sh /
 RUN chmod 777 /main.sh
-
-RUN mkdir /var/www/html
 
 CMD [ "/main.sh" ]
 
