@@ -18,10 +18,10 @@ services:
     build: requirements/mariadb
     env_file: .env
     container_name: mariadb
-    networks:
-      - inception
     volumes:
       - mariadb:/var/lib/mysql
+    networks:
+      - inception
     restart: always
   wordpress:
     build:
