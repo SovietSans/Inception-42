@@ -20,7 +20,8 @@ type `docker exec -it mariadb mariadb -u <admin_user> -p <admin_password>`
 to access mariadb panel and when you finished type `exit`
 
 # How to locate and access credential
-type https://<login>.42.fr/wp-login.php in your browser.
+type https://<login>.42.fr/wp-login.php in your browser to log in.
+type https://<login>.42.fr/wp-signup.php in your browser to sign up.
 
 # How to see if services running successfully
 ## with make
