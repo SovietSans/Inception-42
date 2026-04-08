@@ -31,8 +31,8 @@ if [ ! -f '/var/www/html/wp-config.php' ]; then
     wp user create "${WP_USER}" "${WP_EMAIL}" --user_pass="${SQL_PASSWORD}" \
                                              --role=author \
                                              --allow-root
+    wp option update users_can_register 1 --allow-root --path='/var/www/html'
 fi
 
-wp option update users_can_register 1 --allow-root
 
 exec php-fpm8.2 -F
