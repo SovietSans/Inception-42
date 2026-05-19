@@ -21,7 +21,7 @@ if [ ! -f '/var/www/html/wp-config.php' ]; then
                    --dbname=${SQL_DATABASE} \
                    --dbuser=${SQL_USER} \
                    --dbpass=${SQL_PASSWORD} \
-                   --dbhost=mariadb:3306 --path='/var/www/html'
+                   --dbhost=mariadb:${MARIADB_PORT} --path='/var/www/html'
     wp core install --allow-root --url=${DOMAIN_NAME} \
                   --title=${WP_TITLE} \
                   --admin_user=${WP_ADMIN_USER} \

@@ -1,4 +1,6 @@
 FROM debian:bookworm
+ARG WP_PORT
+ARG MARIADB_PORT
 
 RUN apt-get update -y && apt upgrade -y
 RUN apt-get install wget -y
@@ -21,8 +23,8 @@ RUN mv wp-cli.phar /usr/local/bin/wp
 COPY ./conf/main.sh /
 RUN chmod 777 /main.sh
 
-RUN sed -i 's/listen = \/run\/php\/php8.2-fpm.sock/listen = 9000/' /etc/php/8.2/fpm/pool.d/www.conf
+RUN sed -i "s/listen = \/run\/php\/php8.2-fpm.sock/listen = ${WP_PORT}/" /etc/php/8.2/fpm/pool.d/www.conf
 
 CMD [ "/main.sh" ]
 
-EXPOSE 9000
+EXPOSE ${WP_PORT}

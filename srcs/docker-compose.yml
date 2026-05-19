@@ -8,19 +8,24 @@ services:
         - LOGIN=${LOGIN}
         - CERTS_=${CERTS_}
         - CERTS_KEY=${CERTS_KEY}
+        - NGINX_PORT=${NGINX_PORT}
+        - WP_PORT=${WP_PORT}
     depends_on:
       - wordpress
     env_file: .env
     container_name: nginx
     ports:
-      - "443:443"
+      - '${NGINX_PORT}:${NGINX_PORT}'
     volumes:
       - wordpress:/var/www/html
     networks:
       - inception
     restart: always
   mariadb:
-    build: requirements/mariadb
+    build: 
+      context: requirements/mariadb
+      args:
+        - MARIADB_PORT=${MARIADB_PORT}
     env_file: .env
     container_name: mariadb
     volumes:
@@ -29,7 +34,11 @@ services:
       - inception
     restart: always
   wordpress:
-    build: requirements/wordpress
+    build: 
+      context: requirements/wordpress
+      args:
+        - WP_PORT=${WP_PORT}
+        - MARIADB_PORT=${MARIADB_PORT}
     depends_on:
       - mariadb
     env_file:

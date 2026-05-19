@@ -1,11 +1,14 @@
 FROM debian:bookworm
+ARG MARIADB_PORT
 
-RUN apt-get update -y && apt upgrade
+RUN apt-get update -y && apt upgrade -y
 RUN apt-get install mariadb-server -y --no-install-recommends --no-install-suggests
 
 COPY conf/50-server.cnf	/etc/mysql/mariadb.conf.d/50-server.cnf
 COPY conf/setup.sh /
 
+
+RUN sed -i "s#<mariadb_port>#${MARIADB_PORT}#g" /etc/mysql/mariadb.conf.d/50-server.cnf
 RUN chmod 755 /setup.sh
 
 RUN mkdir -p /var/log/mysql && \
@@ -14,4 +17,4 @@ RUN mkdir -p /var/log/mysql && \
 
 CMD [ "/setup.sh"]
 
-EXPOSE 3306
+EXPOSE ${MARIADB_PORT}
