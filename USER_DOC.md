@@ -16,8 +16,9 @@
 
 # How to access to server and admin panel
 type https://<login>.42.fr/wp-admin in your browser to access admin panel.
-type `docker exec -it mariadb mariadb -u <admin_user> -p <admin_password>`
-to access mariadb panel and when you finished type `exit`
+type `docker exec -it mariadb mariadb -u <admin_user> -p`
+next type your password
+and you access to mariadb panel and when you finished type `exit`
 
 # How to locate and access credential
 type https://<login>.42.fr/wp-login.php in your browser to log in.
